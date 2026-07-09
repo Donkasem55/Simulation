@@ -2,9 +2,10 @@ import pygame
 import math, copy
 
 pygame.init()
+display = pygame.display.Info()
 running = True
 
-width, height = 1920, 1080
+width, height = display.current_w*2/3, display.current_h*2/3
 screen = pygame.display.set_mode((width, height), pygame.RESIZABLE)
 
 from faces import faces
@@ -13,7 +14,7 @@ oldsize = screen.get_size()
 cl = [0.5, 0.5, -3, 0, 0] # x, y, z, yaw, pitch
 ol = [i for i in cl]
 fov = math.radians(90)
-minh = -1
+minh = 0
 near = 0.01
 
 def getxyscr(x, y, z, fov, surface):
@@ -133,12 +134,15 @@ if __name__ == "__main__":
 			if cl[4] > -math.radians(160):
 				cl[4] -= turn_speed
 
+		if keys[pygame.K_F11]:
+			pygame.display.toggle_fullscreen()
+
 		if oldfaces != faces or ol != cl or screen.get_size() != oldsize:
 			xyscrall = []
 			gridxys = []
 			ws = 16
 			roundup = lambda x: math.ceil(x) if x >=0 else math.floor(x)
-			grid = gridify(ws, ws, "y", 0, -1.1, 0)
+			grid = gridify(ws, ws, "y", 0, -1, 0)
 			grid += gridify(2, ws, "x", roundup(-ws), 0.9, 0) + gridify(2, ws, "x", roundup(ws/2)+9, 0.9, 0)
 			grid += gridify(ws, 2, "z", 0, 0.9, roundup(-ws)) + gridify(ws, 2, "z", 0, 0.9, roundup(ws/2)+9)
 			# grid = [
